@@ -39,7 +39,7 @@
 
 // Sensor names (used in lookup tables for *_hardware settings and in status command output)
 // sync with gyroHardware_e
-const char * const lookupTableGyroHardware[GYRO_HARDWARE_COUNT] = {
+const char *const lookupTableGyroHardware[GYRO_HARDWARE_COUNT] = {
     [GYRO_NONE] = "NONE",
     [GYRO_DEFAULT] = "AUTO",
     [GYRO_MPU6050] = "MPU6050",
@@ -66,11 +66,10 @@ const char * const lookupTableGyroHardware[GYRO_HARDWARE_COUNT] = {
     [GYRO_LSM6DSK320X] = "LSM6DSK320X",
     [GYRO_ICM42622P] = "ICM42622P",
     [GYRO_ICM42686P] = "ICM42686P",
-    [GYRO_VIRTUAL] = "VIRTUAL"
-};
+    [GYRO_VIRTUAL] = "VIRTUAL"};
 
 // sync with accelerationSensor_e
-const char * const lookupTableAccHardware[ACC_HARDWARE_COUNT] = {
+const char *const lookupTableAccHardware[ACC_HARDWARE_COUNT] = {
     [ACC_DEFAULT] = "AUTO",
     [ACC_NONE] = "NONE",
     [ACC_MPU6050] = "MPU6050",
@@ -96,11 +95,10 @@ const char * const lookupTableAccHardware[ACC_HARDWARE_COUNT] = {
     [ACC_LSM6DSK320X] = "LSM6DSK320X",
     [ACC_ICM42622P] = "ICM42622P",
     [ACC_ICM42686P] = "ICM42686P",
-    [ACC_VIRTUAL] = "VIRTUAL"
-};
+    [ACC_VIRTUAL] = "VIRTUAL"};
 
 // sync with baroSensor_e
-const char * const lookupTableBaroHardware[BARO_HARDWARE_COUNT] = {
+const char *const lookupTableBaroHardware[BARO_HARDWARE_COUNT] = {
     [BARO_DEFAULT] = "AUTO",
     [BARO_NONE] = "NONE",
     [BARO_BMP085] = "BMP085",
@@ -114,11 +112,10 @@ const char * const lookupTableBaroHardware[BARO_HARDWARE_COUNT] = {
     [BARO_LPS22DF] = "LPS22DF",
     [BARO_BMP580] = "BMP580",
     [BARO_BMP581] = "BMP581",
-    [BARO_VIRTUAL] = "VIRTUAL"
-};
+    [BARO_VIRTUAL] = "VIRTUAL"};
 
 // sync with magSensor_e
-const char * const lookupTableMagHardware[MAG_HARDWARE_COUNT] = {
+const char *const lookupTableMagHardware[MAG_HARDWARE_COUNT] = {
     [MAG_DEFAULT] = "AUTO",
     [MAG_NONE] = "NONE",
     [MAG_HMC5883] = "HMC5883",
@@ -129,11 +126,10 @@ const char * const lookupTableMagHardware[MAG_HARDWARE_COUNT] = {
     [MAG_LIS3MDL] = "LIS3MDL",
     [MAG_MPU925X_AK8963] = "MPU925X_AK8963",
     [MAG_IST8310] = "IST8310",
-    [MAG_MMC560X] = "MMC560X"
-};
+    [MAG_MMC560X] = "MMC560X"};
 
 // sync with rangefinderType_e
-const char * const lookupTableRangefinderHardware[RANGEFINDER_HARDWARE_COUNT] = {
+const char *const lookupTableRangefinderHardware[RANGEFINDER_HARDWARE_COUNT] = {
     [RANGEFINDER_NONE] = "NONE",
     [RANGEFINDER_HCSR04] = "HCSR04",
     [RANGEFINDER_TFMINI] = "TFMINI",
@@ -149,17 +145,16 @@ const char * const lookupTableRangefinderHardware[RANGEFINDER_HARDWARE_COUNT] = 
     [RANGEFINDER_NOOPLOOP_F] = "NOOPLOOP_F",
     [RANGEFINDER_NOOPLOOP_FP] = "NOOPLOOP_FP",
     [RANGEFINDER_NOOPLOOP_F2MINI] = "NOOPLOOP_F2MINI",
-    [RANGEFINDER_UPT1] = "UPT1"
-};
+    [RANGEFINDER_STA012X] = "STA012X",
+    [RANGEFINDER_UPT1] = "UPT1"};
 
 // sync with opticalflowType_e
-const char * const lookupTableOpticalflowHardware[OPTICALFLOW_HARDWARE_COUNT] = {
+const char *const lookupTableOpticalflowHardware[OPTICALFLOW_HARDWARE_COUNT] = {
     [OPTICALFLOW_NONE] = "NONE",
     [OPTICALFLOW_MT] = "MT",
-    [OPTICALFLOW_UPT1] = "UPT1"
-};
+    [OPTICALFLOW_UPT1] = "UPT1"};
 
-static const char * const sensorTypeNames[] = {
+static const char *const sensorTypeNames[] = {
     [SENSOR_INDEX_GYRO] = "gyro",
     [SENSOR_INDEX_ACC] = "acc",
     [SENSOR_INDEX_BARO] = "baro",
@@ -169,25 +164,28 @@ static const char * const sensorTypeNames[] = {
 };
 STATIC_ASSERT(SENSOR_INDEX_COUNT == ARRAYLEN(sensorTypeNames), sensorTypeNames_length_mismatch);
 
-static const struct {
-    const char * const *names;
+static const struct
+{
+    const char *const *names;
     uint8_t count;
 } sensorHardwareTables[] = {
-    [SENSOR_INDEX_GYRO]         = { lookupTableGyroHardware,         GYRO_HARDWARE_COUNT },
-    [SENSOR_INDEX_ACC]          = { lookupTableAccHardware,          ACC_HARDWARE_COUNT },
-    [SENSOR_INDEX_BARO]         = { lookupTableBaroHardware,         BARO_HARDWARE_COUNT },
-    [SENSOR_INDEX_MAG]          = { lookupTableMagHardware,          MAG_HARDWARE_COUNT },
-    [SENSOR_INDEX_RANGEFINDER]  = { lookupTableRangefinderHardware,  RANGEFINDER_HARDWARE_COUNT },
-    [SENSOR_INDEX_OPTICALFLOW]  = { lookupTableOpticalflowHardware,  OPTICALFLOW_HARDWARE_COUNT },
+    [SENSOR_INDEX_GYRO] = {lookupTableGyroHardware, GYRO_HARDWARE_COUNT},
+    [SENSOR_INDEX_ACC] = {lookupTableAccHardware, ACC_HARDWARE_COUNT},
+    [SENSOR_INDEX_BARO] = {lookupTableBaroHardware, BARO_HARDWARE_COUNT},
+    [SENSOR_INDEX_MAG] = {lookupTableMagHardware, MAG_HARDWARE_COUNT},
+    [SENSOR_INDEX_RANGEFINDER] = {lookupTableRangefinderHardware, RANGEFINDER_HARDWARE_COUNT},
+    [SENSOR_INDEX_OPTICALFLOW] = {lookupTableOpticalflowHardware, OPTICALFLOW_HARDWARE_COUNT},
 };
 STATIC_ASSERT(SENSOR_INDEX_COUNT == ARRAYLEN(sensorHardwareTables), sensorHardwareTables_length_mismatch);
 
-const char * const *sensorHardwareNames(sensorIndex_e sensor, int *count)
+const char *const *sensorHardwareNames(sensorIndex_e sensor, int *count)
 {
-    if (sensor >= SENSOR_INDEX_COUNT) {
+    if (sensor >= SENSOR_INDEX_COUNT)
+    {
         return NULL;
     }
-    if (count) {
+    if (count)
+    {
         *count = sensorHardwareTables[sensor].count;
     }
     return sensorHardwareTables[sensor].names;
@@ -195,8 +193,10 @@ const char * const *sensorHardwareNames(sensorIndex_e sensor, int *count)
 
 sensorIndex_e sensorIndexFromName(const char *name)
 {
-    for (unsigned i = 0; i < SENSOR_INDEX_COUNT; i++) {
-        if (strcasecmp(name, sensorTypeNames[i]) == 0) {
+    for (unsigned i = 0; i < SENSOR_INDEX_COUNT; i++)
+    {
+        if (strcasecmp(name, sensorTypeNames[i]) == 0)
+        {
             return i;
         }
     }
@@ -205,7 +205,8 @@ sensorIndex_e sensorIndexFromName(const char *name)
 
 const char *sensorTypeName(sensorIndex_e sensor)
 {
-    if (sensor >= SENSOR_INDEX_COUNT) {
+    if (sensor >= SENSOR_INDEX_COUNT)
+    {
         return NULL;
     }
     return sensorTypeNames[sensor];

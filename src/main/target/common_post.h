@@ -44,9 +44,9 @@
 #endif
 
 #if (__FPU_PRESENT == 1) && (__FPU_USED == 1)
-#define DEFAULT_AUX_CHANNEL_COUNT       MAX_AUX_CHANNEL_COUNT
+#define DEFAULT_AUX_CHANNEL_COUNT MAX_AUX_CHANNEL_COUNT
 #else
-#define DEFAULT_AUX_CHANNEL_COUNT       6
+#define DEFAULT_AUX_CHANNEL_COUNT 6
 #endif
 
 #ifndef FAST_CODE
@@ -54,7 +54,7 @@
 #endif
 
 #ifndef FAST_CODE_PREF
-#define FAST_CODE_PREF  FAST_CODE
+#define FAST_CODE_PREF FAST_CODE
 #endif
 
 #ifndef FAST_CODE_NOINLINE
@@ -99,58 +99,11 @@
 // normalize serial ports definitions
 #include "serial_post.h"
 
-#if defined(USE_ACC) \
-    && !defined(USE_ACC_MPU6000) \
-    && !defined(USE_ACC_MPU6050) \
-    && !defined(USE_ACC_MPU6500) \
-    && !defined(USE_ACCGYRO_BMI160) \
-    && !defined(USE_ACCGYRO_BMI270) \
-    && !defined(USE_ACC_SPI_ICM20602) \
-    && !defined(USE_ACC_SPI_ICM20649) \
-    && !defined(USE_ACC_SPI_ICM20689) \
-    && !defined(USE_ACC_SPI_ICM42605) \
-    && !defined(USE_ACCGYRO_ICM40609D) \
-    && !defined(USE_ACCGYRO_ICM42622P) \
-    && !defined(USE_ACCGYRO_ICM42686P) \
-    && !defined(USE_ACC_SPI_ICM42688P) \
-    && !defined(USE_ACCGYRO_ICM45686) \
-    && !defined(USE_ACCGYRO_ICM45605) \
-    && !defined(USE_ACCGYRO_LSM6DSO) \
-    && !defined(USE_ACCGYRO_LSM6DSV16X) \
-    && !defined(USE_ACCGYRO_LSM6DSK320X) \
-    && !defined(USE_ACC_SPI_MPU6000) \
-    && !defined(USE_ACC_SPI_MPU6500) \
-    && !defined(USE_ACC_SPI_MPU9250) \
-    && !defined(USE_ACCGYRO_IIM42652) \
-    && !defined(USE_ACCGYRO_IIM42653) \
-    && !defined(USE_VIRTUAL_ACC)
+#if defined(USE_ACC) && !defined(USE_ACC_MPU6000) && !defined(USE_ACC_MPU6050) && !defined(USE_ACC_MPU6500) && !defined(USE_ACCGYRO_BMI160) && !defined(USE_ACCGYRO_BMI270) && !defined(USE_ACC_SPI_ICM20602) && !defined(USE_ACC_SPI_ICM20649) && !defined(USE_ACC_SPI_ICM20689) && !defined(USE_ACC_SPI_ICM42605) && !defined(USE_ACCGYRO_ICM40609D) && !defined(USE_ACCGYRO_ICM42622P) && !defined(USE_ACCGYRO_ICM42686P) && !defined(USE_ACC_SPI_ICM42688P) && !defined(USE_ACCGYRO_ICM45686) && !defined(USE_ACCGYRO_ICM45605) && !defined(USE_ACCGYRO_LSM6DSO) && !defined(USE_ACCGYRO_LSM6DSV16X) && !defined(USE_ACCGYRO_LSM6DSK320X) && !defined(USE_ACC_SPI_MPU6000) && !defined(USE_ACC_SPI_MPU6500) && !defined(USE_ACC_SPI_MPU9250) && !defined(USE_ACCGYRO_IIM42652) && !defined(USE_ACCGYRO_IIM42653) && !defined(USE_VIRTUAL_ACC)
 #error At least one USE_ACC device definition required
 #endif
 
-#if defined(USE_GYRO) \
-    && !defined(USE_GYRO_MPU6050) \
-    && !defined(USE_GYRO_MPU6500) \
-    && !defined(USE_ACCGYRO_BMI160) \
-    && !defined(USE_ACCGYRO_BMI270) \
-    && !defined(USE_GYRO_SPI_ICM20602) \
-    && !defined(USE_GYRO_SPI_ICM20649) \
-    && !defined(USE_GYRO_SPI_ICM20689) \
-    && !defined(USE_GYRO_SPI_ICM42605) \
-    && !defined(USE_ACCGYRO_ICM42622P) \
-    && !defined(USE_ACCGYRO_ICM42686P) \
-    && !defined(USE_GYRO_SPI_ICM42688P) \
-    && !defined(USE_ACCGYRO_ICM45686) \
-    && !defined(USE_ACCGYRO_ICM45605) \
-    && !defined(USE_ACCGYRO_ICM40609D) \
-    && !defined(USE_ACCGYRO_LSM6DSO) \
-    && !defined(USE_ACCGYRO_LSM6DSV16X) \
-    && !defined(USE_ACCGYRO_LSM6DSK320X) \
-    && !defined(USE_GYRO_SPI_MPU6000) \
-    && !defined(USE_GYRO_SPI_MPU6500) \
-    && !defined(USE_GYRO_SPI_MPU9250) \
-    && !defined(USE_ACCGYRO_IIM42652) \
-    && !defined(USE_ACCGYRO_IIM42653) \
-    && !defined(USE_VIRTUAL_GYRO)
+#if defined(USE_GYRO) && !defined(USE_GYRO_MPU6050) && !defined(USE_GYRO_MPU6500) && !defined(USE_ACCGYRO_BMI160) && !defined(USE_ACCGYRO_BMI270) && !defined(USE_GYRO_SPI_ICM20602) && !defined(USE_GYRO_SPI_ICM20649) && !defined(USE_GYRO_SPI_ICM20689) && !defined(USE_GYRO_SPI_ICM42605) && !defined(USE_ACCGYRO_ICM42622P) && !defined(USE_ACCGYRO_ICM42686P) && !defined(USE_GYRO_SPI_ICM42688P) && !defined(USE_ACCGYRO_ICM45686) && !defined(USE_ACCGYRO_ICM45605) && !defined(USE_ACCGYRO_ICM40609D) && !defined(USE_ACCGYRO_LSM6DSO) && !defined(USE_ACCGYRO_LSM6DSV16X) && !defined(USE_ACCGYRO_LSM6DSK320X) && !defined(USE_GYRO_SPI_MPU6000) && !defined(USE_GYRO_SPI_MPU6500) && !defined(USE_GYRO_SPI_MPU9250) && !defined(USE_ACCGYRO_IIM42652) && !defined(USE_ACCGYRO_IIM42653) && !defined(USE_VIRTUAL_GYRO)
 #error At least one USE_GYRO device definition required
 #endif
 
@@ -499,12 +452,7 @@
 #endif
 
 // Generate USE_SPI_GYRO
-#if defined(USE_GYRO_SPI_ICM20689) || defined(USE_GYRO_SPI_MPU6000) || defined(USE_GYRO_SPI_MPU6500) || defined(USE_GYRO_SPI_MPU9250) \
-    || defined(USE_GYRO_L3GD20) || defined(USE_ACCGYRO_BMI160) || defined(USE_ACCGYRO_BMI270) \
-    || defined(USE_GYRO_SPI_ICM42605) || defined(USE_ACCGYRO_ICM42622P) || defined(USE_ACCGYRO_ICM42686P) || defined(USE_GYRO_SPI_ICM42688P) \
-    || defined(USE_ACCGYRO_ICM40609D) || defined(USE_ACCGYRO_ICM45605) || defined(USE_ACCGYRO_ICM45686) \
-    || defined(USE_ACCGYRO_IIM42652) || defined(USE_ACCGYRO_IIM42653) \
-    || defined(USE_ACCGYRO_LSM6DSV16X) || defined(USE_ACCGYRO_LSM6DSO) || defined(USE_ACCGYRO_LSM6DSK320X)
+#if defined(USE_GYRO_SPI_ICM20689) || defined(USE_GYRO_SPI_MPU6000) || defined(USE_GYRO_SPI_MPU6500) || defined(USE_GYRO_SPI_MPU9250) || defined(USE_GYRO_L3GD20) || defined(USE_ACCGYRO_BMI160) || defined(USE_ACCGYRO_BMI270) || defined(USE_GYRO_SPI_ICM42605) || defined(USE_ACCGYRO_ICM42622P) || defined(USE_ACCGYRO_ICM42686P) || defined(USE_GYRO_SPI_ICM42688P) || defined(USE_ACCGYRO_ICM40609D) || defined(USE_ACCGYRO_ICM45605) || defined(USE_ACCGYRO_ICM45686) || defined(USE_ACCGYRO_IIM42652) || defined(USE_ACCGYRO_IIM42653) || defined(USE_ACCGYRO_LSM6DSV16X) || defined(USE_ACCGYRO_LSM6DSO) || defined(USE_ACCGYRO_LSM6DSK320X)
 #ifndef USE_SPI_GYRO
 #define USE_SPI_GYRO
 #endif
@@ -540,7 +488,7 @@
 #endif
 
 #if !defined(USE_SERIAL_4WAY_BLHELI_BOOTLOADER) && !defined(USE_SERIAL_4WAY_SK_BOOTLOADER)
-#undef  USE_SERIAL_4WAY_BLHELI_INTERFACE
+#undef USE_SERIAL_4WAY_BLHELI_INTERFACE
 #elif !defined(USE_SERIAL_4WAY_BLHELI_INTERFACE) && (defined(USE_SERIAL_4WAY_BLHELI_BOOTLOADER) || defined(USE_SERIAL_4WAY_SK_BOOTLOADER))
 #ifndef USE_SERIAL_4WAY_BLHELI_INTERFACE
 #define USE_SERIAL_4WAY_BLHELI_INTERFACE
@@ -662,7 +610,7 @@
 #endif
 #endif // USE_RANGEFINDER_UPT1
 
-#if defined(USE_RANGEFINDER_HCSR04) || defined(USE_RANGEFINDER_TF) || defined(USE_RANGEFINDER_MT) || defined(USE_RANGEFINDER_NOOPLOOP) || defined(USE_RANGEFINDER_UPT1)
+#if defined(USE_RANGEFINDER_HCSR04) || defined(USE_RANGEFINDER_TF) || defined(USE_RANGEFINDER_MT) || defined(USE_RANGEFINDER_NOOPLOOP) || defined(USE_RANGEFINDER_UPT1) || defined(USE_RANGEFINDER_STA012X)
 
 #ifndef USE_RANGEFINDER
 #define USE_RANGEFINDER
@@ -675,7 +623,7 @@
 
 #if defined(CONFIG_IN_RAM) || defined(CONFIG_IN_FILE) || defined(CONFIG_IN_EXTERNAL_FLASH) || defined(CONFIG_IN_SDCARD) || defined(CONFIG_IN_MEMORY_MAPPED_FLASH)
 #ifndef EEPROM_SIZE
-#define EEPROM_SIZE     4096
+#define EEPROM_SIZE 4096
 #endif
 extern uint8_t eepromData[EEPROM_SIZE];
 #define __config_start (*eepromData)
@@ -685,7 +633,7 @@ extern uint8_t eepromData[EEPROM_SIZE];
 #define CONFIG_IN_FLASH
 #endif
 struct linker_symbol;
-extern struct linker_symbol __config_start;   // configured via linker script when building binaries.
+extern struct linker_symbol __config_start; // configured via linker script when building binaries.
 extern struct linker_symbol __config_end;
 #endif
 

@@ -69,10 +69,10 @@
 #define USE_PARAMETER_GROUPS
 // type conversion warnings.
 // -Wconversion can be turned on to enable the process of eliminating these warnings
-//#pragma GCC diagnostic warning "-Wconversion"
+// #pragma GCC diagnostic warning "-Wconversion"
 #pragma GCC diagnostic ignored "-Wsign-conversion"
 // -Wpadded can be turned on to check padding of structs
-//#pragma GCC diagnostic warning "-Wpadded"
+// #pragma GCC diagnostic warning "-Wpadded"
 
 #if !defined(CLOUD_BUILD) && !defined(SITL)
 #define USE_DSHOT
@@ -90,7 +90,7 @@
 
 #define USE_CLI
 #define USE_SERIAL_PASSTHROUGH
-#define USE_GYRO_REGISTER_DUMP  // Adds gyroregisters command to cli to dump configured register values
+#define USE_GYRO_REGISTER_DUMP // Adds gyroregisters command to cli to dump configured register values
 #define USE_IMU_CALC
 
 // all the settings for classic build
@@ -176,7 +176,7 @@
 #define USE_FLASH_W25M02G    // 2Gb (1Gb x 2 stacked) NAND flash support
 #define USE_FLASH_W25Q128FV  // 16MB Winbond 25Q128
 #define USE_FLASH_PY25Q128HA // 16MB PUYA SEMI 25Q128
-#endif // USE_EXST
+#endif                       // USE_EXST
 
 #endif // USE_FLASH
 #endif // USE_FLASH_CHIP
@@ -208,14 +208,14 @@
 #if !defined(USE_SERIAL_RX)
 
 #define USE_SERIALRX
-#define USE_SERIALRX_CRSF       // Team Black Sheep Crossfire protocol
-#define USE_SERIALRX_GHST       // ImmersionRC Ghost Protocol
-#define USE_SERIALRX_IBUS       // FlySky and Turnigy receivers
-#define USE_SERIALRX_SBUS       // Frsky and Futaba receivers
-#define USE_SERIALRX_SPEKTRUM   // SRXL, DSM2 and DSMX protocol
-#define USE_SERIALRX_FPORT      // FrSky FPort
-#define USE_SERIALRX_XBUS       // JR
-#define USE_SERIALRX_SRXL2      // Spektrum SRXL2 protocol
+#define USE_SERIALRX_CRSF     // Team Black Sheep Crossfire protocol
+#define USE_SERIALRX_GHST     // ImmersionRC Ghost Protocol
+#define USE_SERIALRX_IBUS     // FlySky and Turnigy receivers
+#define USE_SERIALRX_SBUS     // Frsky and Futaba receivers
+#define USE_SERIALRX_SPEKTRUM // SRXL, DSM2 and DSMX protocol
+#define USE_SERIALRX_FPORT    // FrSky FPort
+#define USE_SERIALRX_XBUS     // JR
+#define USE_SERIALRX_SRXL2    // Spektrum SRXL2 protocol
 
 #endif // !defined(USE_SERIAL_RX)
 
@@ -245,10 +245,10 @@
 #if defined(USE_SERIALRX)
 
 #define USE_SERIALRX_JETIEXBUS
-#define USE_SERIALRX_SUMD       // Graupner Hott protocol
-#define USE_SERIALRX_SUMH       // Graupner legacy protocol
-#define USE_SERIALRX_MAVLINK    // MAVLink protocol for serial RX
-#endif // USE_SERIALRX
+#define USE_SERIALRX_SUMD    // Graupner Hott protocol
+#define USE_SERIALRX_SUMH    // Graupner legacy protocol
+#define USE_SERIALRX_MAVLINK // MAVLink protocol for serial RX
+#endif                       // USE_SERIALRX
 
 #if defined(USE_TELEMETRY)
 
@@ -304,6 +304,7 @@
 #define USE_RANGEFINDER_TF
 #define USE_RANGEFINDER_NOOPLOOP
 #define USE_RANGEFINDER_UPT1
+#define USE_RANGEFINDER_STA012X
 #define USE_OPTICALFLOW_MT
 
 #endif // TARGET_FLASH_SIZE >= 1024
@@ -316,9 +317,9 @@
 
 #if !defined(LED_STRIP_MAX_LENGTH)
 #ifdef USE_LED_STRIP_64
-#define LED_STRIP_MAX_LENGTH           64
+#define LED_STRIP_MAX_LENGTH 64
 #else
-#define LED_STRIP_MAX_LENGTH           32
+#define LED_STRIP_MAX_LENGTH 32
 #endif
 #endif // # !defined(LED_STRIP_MAX_LENGTH)
 
@@ -346,7 +347,7 @@
 #define USE_CLI_BATCH
 #define USE_RESOURCE_MGMT
 
-#define USE_RUNAWAY_TAKEOFF     // Runaway Takeoff Prevention (anti-taz)
+#define USE_RUNAWAY_TAKEOFF // Runaway Takeoff Prevention (anti-taz)
 
 #define USE_GYRO_OVERFLOW_CHECK
 #define USE_YAW_SPIN_RECOVERY
@@ -550,53 +551,53 @@
 #endif
 
 #ifdef DEFAULT_GYRO_TO_USE
-  #ifndef DEFAULT_GYRO_ENABLED
-    #if DEFAULT_GYRO_TO_USE == GYRO_CONFIG_USE_GYRO_1
-      #define DEFAULT_GYRO_ENABLED GYRO_MASK(0)
-    #elif DEFAULT_GYRO_TO_USE == GYRO_CONFIG_USE_GYRO_2
-      #define DEFAULT_GYRO_ENABLED GYRO_MASK(1)
-    #elif DEFAULT_GYRO_TO_USE == GYRO_CONFIG_USE_GYRO_BOTH
-      #define DEFAULT_GYRO_ENABLED (GYRO_MASK(0) | GYRO_MASK(1))
-    #endif
-  #endif
+#ifndef DEFAULT_GYRO_ENABLED
+#if DEFAULT_GYRO_TO_USE == GYRO_CONFIG_USE_GYRO_1
+#define DEFAULT_GYRO_ENABLED GYRO_MASK(0)
+#elif DEFAULT_GYRO_TO_USE == GYRO_CONFIG_USE_GYRO_2
+#define DEFAULT_GYRO_ENABLED GYRO_MASK(1)
+#elif DEFAULT_GYRO_TO_USE == GYRO_CONFIG_USE_GYRO_BOTH
+#define DEFAULT_GYRO_ENABLED (GYRO_MASK(0) | GYRO_MASK(1))
+#endif
+#endif
 #elif !defined(DEFAULT_GYRO_ENABLED)
-  // assume one gyro
-  #define DEFAULT_GYRO_ENABLED GYRO_MASK(0)
+// assume one gyro
+#define DEFAULT_GYRO_ENABLED GYRO_MASK(0)
 #endif
 
 #ifndef GYRO_COUNT
-  #ifdef GYRO_1_CS_PIN
-    #define GYRO_1_DEFINED 1
-  #else
-    #define GYRO_1_DEFINED 0
-  #endif
+#ifdef GYRO_1_CS_PIN
+#define GYRO_1_DEFINED 1
+#else
+#define GYRO_1_DEFINED 0
+#endif
 
-  #ifdef GYRO_2_CS_PIN
-    #define GYRO_2_DEFINED 1
-  #else
-    #define GYRO_2_DEFINED 0
-  #endif
+#ifdef GYRO_2_CS_PIN
+#define GYRO_2_DEFINED 1
+#else
+#define GYRO_2_DEFINED 0
+#endif
 
-  #ifdef GYRO_3_CS_PIN
-    #define GYRO_3_DEFINED 1
-  #else
-    #define GYRO_3_DEFINED 0
-  #endif
+#ifdef GYRO_3_CS_PIN
+#define GYRO_3_DEFINED 1
+#else
+#define GYRO_3_DEFINED 0
+#endif
 
-  #ifdef GYRO_4_CS_PIN
-    #define GYRO_4_DEFINED 1
-  #else
-    #define GYRO_4_DEFINED 0
-  #endif
+#ifdef GYRO_4_CS_PIN
+#define GYRO_4_DEFINED 1
+#else
+#define GYRO_4_DEFINED 0
+#endif
 
-  #define GYRO_COUNT_RAW (GYRO_1_DEFINED + GYRO_2_DEFINED + GYRO_3_DEFINED + GYRO_4_DEFINED)
+#define GYRO_COUNT_RAW (GYRO_1_DEFINED + GYRO_2_DEFINED + GYRO_3_DEFINED + GYRO_4_DEFINED)
 
-  // Ensure GYRO_COUNT is at least 1
-  #if GYRO_COUNT_RAW > 0
-    #define GYRO_COUNT GYRO_COUNT_RAW
-  #else
-    #define GYRO_COUNT 1
-  #endif
+// Ensure GYRO_COUNT is at least 1
+#if GYRO_COUNT_RAW > 0
+#define GYRO_COUNT GYRO_COUNT_RAW
+#else
+#define GYRO_COUNT 1
+#endif
 #endif
 
 /* ENABLE CATCH ALLS HERE */
