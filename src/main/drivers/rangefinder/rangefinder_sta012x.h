@@ -3,7 +3,5 @@
 #include "drivers/rangefinder/rangefinder.h"
 #include "sensors/rangefinder.h"
 
-#ifdef USE_RANGEFINDER_STA012X
-bool sta012xDetect(rangefinderDev_t *dev, rangefinderType_e rfType);
+bool sta012xDetect(rangefinderDev_t *dev);
 void sta012xUpdate(rangefinderDev_t *dev);
-#endif
