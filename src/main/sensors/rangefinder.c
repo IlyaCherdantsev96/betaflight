@@ -166,7 +166,7 @@ static bool rangefinderDetect(rangefinderDev_t *dev, uint8_t rangefinderHardware
         if (sta012xDetect(dev))
         {
             rangefinderHardware = RANGEFINDER_STA012X;
-            rescheduleTask(TASK_RANGEFINDER, TASK_PERIOD_MS(50));
+            rescheduleTask(TASK_RANGEFINDER, TASK_PERIOD_MS(dev->delayMs));
         }
         break;
 #endif

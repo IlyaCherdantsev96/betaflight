@@ -145,8 +145,8 @@ const char *const lookupTableRangefinderHardware[RANGEFINDER_HARDWARE_COUNT] = {
     [RANGEFINDER_NOOPLOOP_F] = "NOOPLOOP_F",
     [RANGEFINDER_NOOPLOOP_FP] = "NOOPLOOP_FP",
     [RANGEFINDER_NOOPLOOP_F2MINI] = "NOOPLOOP_F2MINI",
-    [RANGEFINDER_STA012X] = "STA012X",
-    [RANGEFINDER_UPT1] = "UPT1"};
+    [RANGEFINDER_UPT1] = "UPT1",
+    [RANGEFINDER_STA012X] = "STA012X"};
 
 // sync with opticalflowType_e
 const char *const lookupTableOpticalflowHardware[OPTICALFLOW_HARDWARE_COUNT] = {
