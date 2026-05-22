@@ -757,12 +757,34 @@ static void osdElementAltitude(osdElementParms_t *element)
 #ifdef USE_GPS
     haveGps = sensors(SENSOR_GPS) && STATE(GPS_FIX);
 #endif // USE_GPS
-    int32_t alt = osdGetMetersToSelectedUnit(getEstimatedAltitudeCm()) / 100;
+
+    /* Prefer rangefinder when it provides a valid reading. Otherwise use
+     * estimated/display altitude (baro/gps) as before. This ensures devices
+     * that only have a lidar (or where baro is not meaningful) show the
+     * sonar altitude in OSD.
+     */
+    int32_t altCm = getEstimatedAltitudeCm();
+#ifdef USE_RANGEFINDER
+    if (sensors(SENSOR_RANGEFINDER)) {
+        int32_t rfAlt = rangefinderGetLatestAltitude();
+        if (rfAlt > RANGEFINDER_OUT_OF_RANGE) {
+            altCm = rfAlt; // prefer valid rangefinder reading (can be shown while disarmed)
+        }
+    }
+#endif
+
+    int32_t alt = osdGetMetersToSelectedUnit(altCm) / 100;
 
     if ((alt >= osdConfig()->alt_alarm) && ARMING_FLAG(ARMED)) {
         element->attr = DISPLAYPORT_SEVERITY_CRITICAL;
     }
 
+    // Display using available source: rangefinder preferred, then baro/gps estimated altitude
+#ifdef USE_RANGEFINDER
+    if (sensors(SENSOR_RANGEFINDER) && altCm > 0) {
+        osdFormatAltitudeString(element->buff, altCm, element->type);
+    } else
+#endif
     if (haveBaro || haveGps) {
         osdFormatAltitudeString(element->buff, getEstimatedAltitudeCm(), element->type);
     } else {

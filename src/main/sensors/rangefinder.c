@@ -324,6 +324,7 @@ static bool isSurfaceAltitudeValid(void)
 /**
  * Get the last distance measured by the sonar in centimeters. When the ground is too far away, RANGEFINDER_OUT_OF_RANGE is returned.
  */
+// language: c
 bool rangefinderProcess(float cosTiltAngle)
 {
     if (rangefinder.dev.read)
@@ -381,28 +382,20 @@ bool rangefinderProcess(float cosTiltAngle)
         rangefinder.rawAltitude = RANGEFINDER_OUT_OF_RANGE;
     }
 
-    /**
-     * Apply tilt correction to the given raw sonar reading in order to compensate for the tilt of the craft when estimating
-     * the altitude. Returns the computed altitude in centimeters.
-     *
-     * When the ground is too far away or the tilt is too large, RANGEFINDER_OUT_OF_RANGE is returned.
+    /*
+     * Bypass tilt correction: simply mirror raw sonar reading to calculated altitude.
+     * This ensures OSD altitude equals sonar value for non-flying device.
      */
-    DEBUG_SET(DEBUG_RANGEFINDER, 4, cosTiltAngle);
-    DEBUG_SET(DEBUG_RANGEFINDER, 5, rangefinder.maxTiltCos);
-    if (cosTiltAngle < rangefinder.maxTiltCos || rangefinder.rawAltitude < 0)
-    {
-        rangefinder.calculatedAltitude = RANGEFINDER_OUT_OF_RANGE;
-    }
-    else
-    {
-        rangefinder.calculatedAltitude = rangefinder.rawAltitude * cosTiltAngle;
-    }
+    (void)cosTiltAngle; // parameter unused but keep signature
+
+    rangefinder.calculatedAltitude = rangefinder.rawAltitude;
 
     DEBUG_SET(DEBUG_RANGEFINDER, 1, rangefinder.rawAltitude);
     DEBUG_SET(DEBUG_RANGEFINDER, 2, rangefinder.calculatedAltitude);
 
     return true;
 }
+
 
 /**
  * Get the latest altitude that was computed, or RANGEFINDER_OUT_OF_RANGE if sonarCalculateAltitude
